@@ -1,0 +1,16 @@
+tags:
+  - Auth
+summary: Log out
+operationId: logoutUser
+description: Deletes the current session and clears the cookies.
+security: []
+parameters:
+  - name: sessionId
+    in: cookie
+    description: Cookie set on login.
+    required: false
+    schema:
+      type: string
+responses:
+  '204':
+    description: The user was logged out.

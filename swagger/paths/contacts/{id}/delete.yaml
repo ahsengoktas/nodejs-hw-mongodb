@@ -1,0 +1,18 @@
+tags:
+  - Contacts
+summary: Delete a contact
+operationId: deleteContact
+description: Deletes a contact of the logged in user by its id.
+security:
+  - bearerAuth: []
+parameters:
+  - $ref: ../../../components/parameters/contactId.yaml
+responses:
+  '204':
+    description: The contact was deleted.
+  '400':
+    $ref: ../../../components/responses/invalidId.yaml
+  '401':
+    $ref: ../../../components/responses/401.yaml
+  '404':
+    $ref: ../../../components/responses/contactNotFound.yaml

@@ -1,0 +1,57 @@
+tags:
+  - Auth
+summary: Log in
+operationId: loginUser
+description: Creates a session. Returns an access token that is valid for 15 minutes.
+security: []
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        required:
+          - email
+          - password
+        properties:
+          email:
+            type: string
+            format: email
+            example: anna@example.com
+          password:
+            type: string
+            format: password
+            example: secret123
+responses:
+  '200':
+    description: The user was logged in.
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - status
+            - message
+            - data
+          properties:
+            status:
+              type: integer
+              example: 200
+            message:
+              type: string
+              example: Successfully logged in an user!
+            data:
+              type: object
+              properties:
+                accessToken:
+                  type: string
+                  example: gxX+2A2LIjW5EbWvxy94z+exampletoken
+    headers:
+      Set-Cookie:
+        description: Sets the `refreshToken` and `sessionId` cookies for 30 days.
+        schema:
+          type: string
+  '400':
+    $ref: ../../../components/responses/400.yaml
+  '401':
+    $ref: ../../../components/responses/wrongCredentials.yaml

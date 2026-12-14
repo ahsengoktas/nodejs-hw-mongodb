@@ -1,0 +1,27 @@
+type: object
+properties:
+  name:
+    type: string
+    minLength: 3
+    maxLength: 20
+    example: Anna Kovalenko
+  phoneNumber:
+    type: string
+    minLength: 3
+    maxLength: 20
+    example: '+380000000006'
+  email:
+    type: string
+    format: email
+    minLength: 3
+    maxLength: 20
+    example: anna@example.com
+  isFavourite:
+    type: boolean
+    example: false
+  contactType:
+    $ref: ./contactType.yaml
+  photo:
+    description: Image file of the contact.
+    type: string
+    format: binary

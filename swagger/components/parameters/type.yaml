@@ -1,0 +1,10 @@
+name: type
+in: query
+description: Returns only contacts of this type.
+required: false
+schema:
+  type: string
+  enum:
+    - work
+    - home
+    - personal

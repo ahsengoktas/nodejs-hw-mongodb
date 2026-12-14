@@ -1,0 +1,26 @@
+type: object
+required:
+  - _id
+  - name
+  - email
+  - createdAt
+  - updatedAt
+properties:
+  _id:
+    type: string
+    example: 6b19a2c9b96d6e4c278ea2b8
+  name:
+    type: string
+    example: Anna Kovalenko
+  email:
+    type: string
+    format: email
+    example: anna@example.com
+  createdAt:
+    type: string
+    format: date-time
+    example: '2026-12-09T18:49:47.195Z'
+  updatedAt:
+    type: string
+    format: date-time
+    example: '2026-12-09T18:49:47.195Z'

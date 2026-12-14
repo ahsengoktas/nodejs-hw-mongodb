@@ -1,0 +1,54 @@
+tags:
+  - Auth
+summary: Register a user
+operationId: registerUser
+description: Creates a new user. The password is stored as a hash.
+security: []
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        required:
+          - name
+          - email
+          - password
+        properties:
+          name:
+            type: string
+            minLength: 3
+            maxLength: 30
+            example: Anna Kovalenko
+          email:
+            type: string
+            format: email
+            example: anna@example.com
+          password:
+            type: string
+            format: password
+            example: secret123
+responses:
+  '201':
+    description: The user was registered.
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - status
+            - message
+            - data
+          properties:
+            status:
+              type: integer
+              example: 201
+            message:
+              type: string
+              example: Successfully registered a user!
+            data:
+              $ref: ../../../components/schemas/user.yaml
+  '400':
+    $ref: ../../../components/responses/400.yaml
+  '409':
+    $ref: ../../../components/responses/emailInUse.yaml

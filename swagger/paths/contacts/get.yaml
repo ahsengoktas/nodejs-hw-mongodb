@@ -1,0 +1,59 @@
+tags:
+  - Contacts
+summary: Get all contacts
+operationId: getContacts
+description: Returns the contacts of the logged in user with pagination, sorting and filtering.
+security:
+  - bearerAuth: []
+parameters:
+  - $ref: ../../components/parameters/page.yaml
+  - $ref: ../../components/parameters/perPage.yaml
+  - $ref: ../../components/parameters/sortBy.yaml
+  - $ref: ../../components/parameters/sortOrder.yaml
+  - $ref: ../../components/parameters/type.yaml
+  - $ref: ../../components/parameters/isFavourite.yaml
+responses:
+  '200':
+    description: Contacts were found.
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - status
+            - message
+            - data
+          properties:
+            status:
+              type: integer
+              example: 200
+            message:
+              type: string
+              example: Successfully found contacts!
+            data:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: ../../components/schemas/contact.yaml
+                page:
+                  type: integer
+                  example: 1
+                perPage:
+                  type: integer
+                  example: 10
+                totalItems:
+                  type: integer
+                  example: 25
+                totalPages:
+                  type: integer
+                  example: 3
+                hasPreviousPage:
+                  type: boolean
+                  example: false
+                hasNextPage:
+                  type: boolean
+                  example: true
+  '401':
+    $ref: ../../components/responses/401.yaml

@@ -1,0 +1,6 @@
+name: isFavourite
+in: query
+description: Returns only favourite or only not favourite contacts.
+required: false
+schema:
+  type: boolean

@@ -1,0 +1,10 @@
+name: sortOrder
+in: query
+description: Sorting direction.
+required: false
+schema:
+  type: string
+  default: asc
+  enum:
+    - asc
+    - desc

@@ -1,0 +1,35 @@
+tags:
+  - Contacts
+summary: Get a contact by id
+operationId: getContactById
+description: Returns one contact of the logged in user by its id.
+security:
+  - bearerAuth: []
+parameters:
+  - $ref: ../../../components/parameters/contactId.yaml
+responses:
+  '200':
+    description: The contact was found.
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - status
+            - message
+            - data
+          properties:
+            status:
+              type: integer
+              example: 200
+            message:
+              type: string
+              example: Successfully found contact with id 6b19a2cbb96d6e4c278ea2ba!
+            data:
+              $ref: ../../../components/schemas/contact.yaml
+  '400':
+    $ref: ../../../components/responses/invalidId.yaml
+  '401':
+    $ref: ../../../components/responses/401.yaml
+  '404':
+    $ref: ../../../components/responses/contactNotFound.yaml

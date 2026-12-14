@@ -1,0 +1,16 @@
+name: sortBy
+in: query
+description: Contact property used for sorting.
+required: false
+schema:
+  type: string
+  default: _id
+  enum:
+    - _id
+    - name
+    - phoneNumber
+    - email
+    - isFavourite
+    - contactType
+    - createdAt
+    - updatedAt

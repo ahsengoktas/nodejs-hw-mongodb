@@ -1,0 +1,7 @@
+name: contactId
+in: path
+description: Id of the contact.
+required: true
+schema:
+  type: string
+  example: 6b19a2cbb96d6e4c278ea2ba

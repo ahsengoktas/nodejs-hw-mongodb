@@ -1,0 +1,45 @@
+type: object
+required:
+  - _id
+  - name
+  - phoneNumber
+  - isFavourite
+  - contactType
+  - userId
+  - createdAt
+  - updatedAt
+properties:
+  _id:
+    type: string
+    example: 6b19a2cbb96d6e4c278ea2ba
+  name:
+    type: string
+    example: Anna Kovalenko
+  phoneNumber:
+    type: string
+    example: '+380000000006'
+  email:
+    type: string
+    format: email
+    example: anna@example.com
+  isFavourite:
+    type: boolean
+    example: false
+  contactType:
+    $ref: ./contactType.yaml
+  photo:
+    description: Link to the photo stored in Cloudinary.
+    type: string
+    example: https://res.cloudinary.com/demo/image/upload/sample.jpg
+  userId:
+    description: Id of the user who owns the contact.
+    type: string
+    example: 6b19a2c9b96d6e4c278ea2b8
+  createdAt:
+    type: string
+    format: date-time
+    example: '2026-12-09T18:49:47.195Z'
+  updatedAt:
+    type: string
+    format: date-time
+    example: '2026-12-09T18:49:47.195Z'

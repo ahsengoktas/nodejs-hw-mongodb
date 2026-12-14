@@ -1,0 +1,50 @@
+tags:
+  - Auth
+summary: Refresh the session
+operationId: refreshSession
+description: Replaces the current session with a new one using the cookies set on login.
+security: []
+parameters:
+  - name: sessionId
+    in: cookie
+    description: Cookie set on login.
+    required: true
+    schema:
+      type: string
+  - name: refreshToken
+    in: cookie
+    description: Cookie set on login.
+    required: true
+    schema:
+      type: string
+responses:
+  '200':
+    description: The session was refreshed.
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - status
+            - message
+            - data
+          properties:
+            status:
+              type: integer
+              example: 200
+            message:
+              type: string
+              example: Successfully refreshed a session!
+            data:
+              type: object
+              properties:
+                accessToken:
+                  type: string
+                  example: gxX+2A2LIjW5EbWvxy94z+exampletoken
+    headers:
+      Set-Cookie:
+        description: Sets the `refreshToken` and `sessionId` cookies for 30 days.
+        schema:
+          type: string
+  '401':
+    $ref: ../../../components/responses/sessionNotFound.yaml

@@ -1,0 +1,18 @@
+description: The email could not be sent.
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        status:
+          type: integer
+          example: 500
+        message:
+          type: string
+          example: Failed to send the email, please try again later.
+        data:
+          type: object
+          properties:
+            message:
+              type: string
+              example: Failed to send the email, please try again later.
